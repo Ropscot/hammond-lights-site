@@ -136,6 +136,14 @@
   footer{padding:34px 0; text-align:center; color:var(--muted); font-size:.9rem;}
   footer a{color:var(--blue);}
   .photo-note{color:var(--muted); font-size:.85rem; font-style:italic; margin-top:8px;}
+
+  .photo-grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+  .photo-grid figure{background:var(--card); border:1px solid #2a3a66; border-radius:12px; overflow:hidden;}
+  .photo-grid img{width:100%; height:200px; object-fit:cover; display:block;}
+  .subhead{font-size:1.25rem; color:var(--text); margin:30px 0 14px;}
+  .video-grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+  .video-grid figure{background:var(--card); border:1px solid #2a3a66; border-radius:12px; overflow:hidden;}
+  .video-grid video{width:100%; height:auto; display:block; background:#000;}
 </style>
 </head>
 <body>
@@ -206,15 +214,32 @@
   <section id="gallery">
     <div class="wrap">
       <h2>Gallery</h2>
-      <div class="grid">
-        <figure class="card" style="padding:0; overflow:hidden;">
-          <img src="images/hero.jpg" alt="Hammond Family Light Show house at 508 Chamberlain Ct, McAdenville NC, decorated with Christmas lights and 3D-printed props at dusk" style="width:100%; display:block;" loading="lazy">
-          <figcaption style="padding:12px 16px; color:var(--muted); font-size:.9rem;">The house at 508 Chamberlain Ct, dressed for the show — lights glow nightly from 5:30 PM.</figcaption>
-        </figure>
-        <div class="card"><h3>🎬 Watch on Facebook</h3><p><a href="https://www.facebook.com/Hammond-Family-Light-Show-108504520564940/" rel="noopener">See videos and updates on our Facebook page →</a></p></div>
-        <div class="card"><h3>📺 Watch Live</h3><p>Live stream of the show coming next season — watch from home. <em>(Swap this card for the YouTube embed/URL when the stream goes live.)</em></p></div>
+      <div class="photo-grid">
+        <figure><img src="images/hero.jpg" alt="Hammond Family Light Show house at 508 Chamberlain Ct, McAdenville NC, decorated with Christmas lights and 3D-printed props at dusk" loading="lazy"></figure>
+        <figure><img src="images/fb-01.jpg" alt="Hammond Family Light Show — synchronized Christmas lights display" loading="lazy"></figure>
+        <figure><img src="images/fb-02.jpg" alt="Hammond Family Light Show — Christmas lights and props" loading="lazy"></figure>
+        <figure><img src="images/fb-03.jpg" alt="Hammond Family Light Show — holiday light display" loading="lazy"></figure>
+        <figure><img src="images/fb-04.jpg" alt="Hammond Family Light Show — Christmas Town USA lights" loading="lazy"></figure>
+        <figure><img src="images/fb-05.jpg" alt="Hammond Family Light Show — synchronized lights to music" loading="lazy"></figure>
+        <figure><img src="images/fb-06.jpg" alt="Hammond Family Light Show — 3D-printed props and lights" loading="lazy"></figure>
+        <figure><img src="images/fb-07.jpg" alt="Hammond Family Light Show — night light display" loading="lazy"></figure>
+        <figure><img src="images/fb-08.jpg" alt="Hammond Family Light Show — McAdenville Christmas lights" loading="lazy"></figure>
       </div>
-      <p class="photo-note">Tip: add more photos as show-1.jpg, show-2.jpg, show-3.jpg in the images/ folder and they'll slot in beside this one.</p>
+
+      <h3 class="subhead">🎬 Video Highlights</h3>
+      <div class="video-grid">
+        <figure><video controls preload="metadata" playsinline src="videos/reel-01.mp4"></video></figure>
+        <figure><video controls preload="metadata" playsinline src="videos/reel-02.mp4"></video></figure>
+        <figure><video controls preload="metadata" playsinline src="videos/reel-03.mp4"></video></figure>
+        <figure><video controls preload="metadata" playsinline src="videos/reel-04.mp4"></video></figure>
+        <figure><video controls preload="metadata" playsinline src="videos/reel-05.mp4"></video></figure>
+        <figure><video controls preload="metadata" playsinline src="videos/reel-06.mp4"></video></figure>
+        <figure><video controls preload="metadata" playsinline src="videos/reel-07.mp4"></video></figure>
+        <figure><video controls preload="metadata" playsinline src="videos/reel-08.mp4"></video></figure>
+        <figure><video controls preload="metadata" playsinline src="videos/reel-09.mp4"></video></figure>
+        <figure><video controls preload="metadata" playsinline src="videos/reel-10.mp4"></video></figure>
+      </div>
+      <p class="photo-note">See more photos and videos on our <a href="https://www.facebook.com/Hammond-Family-Light-Show-108504520564940/" rel="noopener">Facebook page</a>.</p>
     </div>
   </section>
 
