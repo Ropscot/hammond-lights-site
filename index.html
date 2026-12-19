@@ -192,6 +192,12 @@
   .np-next{color:var(--muted); font-size:.95rem; margin-top:2px;}
   .np-off{color:var(--muted); font-weight:400; font-size:1.05rem;}
 
+  /* Fact of the day */
+  .fact-card{background:var(--card); border:1px solid #2a3a66; border-left:4px solid var(--gold); border-radius:14px; padding:16px 20px; margin-top:14px;}
+  .fact-text{margin-top:6px; font-size:1.02rem;}
+  .fact-share{margin-top:10px; background:transparent; border:1.5px solid var(--gold); color:var(--gold); border-radius:999px; padding:7px 16px; font-size:.9rem; font-weight:600; cursor:pointer; font-family:inherit;}
+  .fact-share:hover{background:rgba(255,209,102,.12);}
+
   /* Email sign-up */
   .signup-card{background:var(--card); border:1px solid #2a3a66; border-radius:14px; padding:24px; max-width:540px;}
   .signup-form{display:flex; flex-direction:column; gap:10px; margin-top:14px;}
@@ -262,6 +268,11 @@
       <div class="np-status"><span class="np-dot" aria-hidden="true"></span><span class="np-label" id="np-label">Checking the lights…</span></div>
       <div class="np-song" id="np-song"></div>
       <div class="np-next" id="np-next"></div>
+    </div>
+    <div class="fact-card">
+      <div class="np-label">🎄 Christmas Fact of the Day</div>
+      <p class="fact-text" id="fact-text"></p>
+      <button class="fact-share" id="fact-share" type="button">Share this fact 🔗</button>
     </div>
   </div>
 </div>
@@ -502,6 +513,65 @@ async function refreshNowPlaying() {
 }
 refreshNowPlaying();
 setInterval(refreshNowPlaying, 10000);
+
+/* ===== Christmas Fact of the Day ===== */
+const FACTS = [
+  /* McAdenville / Christmas Town USA */
+  "McAdenville, NC is known as \"Christmas Town USA\" — a nickname the town trademarked and lives up to every December.",
+  "McAdenville has been lighting up for Christmas since 1954, making it one of the longest-running small-town light traditions in America.",
+  "The town is named after William G. McAdoo, a railroad executive who later became U.S. Secretary of the Treasury.",
+  "McAdenville began as a mill town built around the power of the Catawba River and the Albemarle Pulp and Paper Company.",
+  "With a population of only about 400, McAdenville draws hundreds of thousands of visitors every Christmas season.",
+  "Christmas Town USA runs December 1–26, with lights glowing nightly from 5:30 PM to 10:00 PM.",
+  "The tradition is said to have started in 1954 when one resident hung Christmas lights and neighbors quickly caught the bug.",
+  "The Hammond Family Light Show is a free walk-up stop inside Christmas Town USA — cars aren't allowed on our street, so park in town and walk over.",
+  "McAdenville sits in Gaston County, North Carolina, about 20 miles northeast of Charlotte.",
+  "The town's historic mill-village homes line the same streets as the Christmas lights — the lights and the history came together here.",
+  /* General Christmas */
+  "The first Christmas card was created in London in 1843 by Henry Cole.",
+  "Rudolph the Red-Nosed Reindeer was created in 1939 as a coloring-book giveaway for the Montgomery Ward department store.",
+  "\"Jingle Bells\" was originally written for Thanksgiving — it was first called \"The One-Horse Open Sleigh.\"",
+  "\"White Christmas\" is the best-selling physical single of all time, with over 50 million copies sold since 1942.",
+  "The name \"Santa Claus\" comes from St. Nicholas, a 3rd-century bishop from Myra, in modern-day Turkey.",
+  "The first Christmas tree lights were hand-wired candles — 80 of them, wired by Edward Johnson, an associate of Thomas Edison, in 1882.",
+  "The Christmas tree was popularized in America when Prince Albert featured one in an 1848 illustration.",
+  "In the German-American pickle tradition, the first person to find the hidden pickle on the tree gets good luck.",
+  "\"A Charlie Brown Christmas\" first aired in 1965 and still airs every holiday season.",
+  "The word \"Christmas\" comes from the Old English \"Cristes mæsse,\" meaning \"Christ's mass.\"",
+  "Mistletoe was sacred to the Druids, who believed it held the power of new life — the kissing tradition dates to 1800s England.",
+  "Poinsettias are named after Joel Roberts Poinsett, the first U.S. minister to Mexico, who brought the plant home in 1828.",
+  "\"Jingle Bells\" was the first song broadcast from space — astronauts on Gemini 6 hummed it in 1965.",
+  "Candy canes were originally all white; the red stripe is said to have been added later.",
+  "The stocking-stuffing tradition comes from St. Nicholas, who is said to have dropped gold coins down a chimney into stockings drying by the fire.",
+  "Wreaths symbolize eternal life — their circular shape has no beginning and no end.",
+  "Tinsel began as thin shavings of real silver, a German invention that was once a luxury item.",
+  "The Nutcracker ballet premiered in 1892 in St. Petersburg, Russia.",
+  "\"Deck the Halls\" uses a Welsh melody called \"Nos Galan\" — the lyrics were added in 1862.",
+  "\"Silent Night\" was first performed in 1818 in Austria with guitar accompaniment because the church organ was broken."
+];
+(function () {
+  const el = document.getElementById("fact-text");
+  const btn = document.getElementById("fact-share");
+  if (!el || !btn) return;
+  const now = new Date();
+  const startOfYear = new Date(now.getFullYear(), 0, 0);
+  const dayOfYear = Math.floor((now - startOfYear) / 86400000);
+  const fact = FACTS[dayOfYear % FACTS.length];
+  el.textContent = fact;
+  btn.addEventListener("click", async () => {
+    const text = fact + " 🎄 — Hammond Family Light Show, McAdenville, NC";
+    const url = "https://lights.hammondlights.com/";
+    if (navigator.share) {
+      try { await navigator.share({ title: "Christmas Fact of the Day", text: text, url: url }); } catch (e) { /* user cancelled */ }
+    } else {
+      try {
+        await navigator.clipboard.writeText(text + " " + url);
+        btn.textContent = "Copied! 📋";
+        setTimeout(() => { btn.textContent = "Share this fact 🔗"; }, 2000);
+      } catch (e) { /* clipboard unavailable */ }
+    }
+  });
+})();
 
 /* ===== Video highlights: click-to-play ===== */
 document.querySelectorAll(".vid-thumb").forEach((btn) => {
