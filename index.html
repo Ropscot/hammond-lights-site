@@ -452,7 +452,8 @@
 const CONFIG = {
   API_BASE: "https://hammond-lights-api.hammond-lights.workers.dev",
   YOUTUBE_CHANNEL_URL: "",  // set to your YouTube channel URL to reveal the Subscribe button
-  YOUTUBE_VIDEO_ID: ""      // set to a YouTube video ID to embed it + emit VideoObject JSON-LD
+  YOUTUBE_VIDEO_ID: "",     // set to a YouTube video ID to embed it + emit VideoObject JSON-LD
+  YOUTUBE_UPLOAD_DATE: "2026-12-18" // actual upload date of that video (YYYY-MM-DD)
 };
 
 /* ===== NOW PLAYING ===== */
@@ -460,7 +461,10 @@ const npCard = document.getElementById("np-card");
 const npLabel = document.getElementById("np-label");
 const npSong = document.getElementById("np-song");
 const npNext = document.getElementById("np-next");
-const OFF_MSG = "Show is off right now — back tonight at 5:30 PM";
+function offMessage() {
+  const h = parseInt(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hour12: false }).format(new Date()), 10);
+  return "Show is off right now — back " + (h >= 22 ? "tomorrow" : "tonight") + " at 5:30 PM";
+}
 
 async function refreshNowPlaying() {
   try {
@@ -556,7 +560,7 @@ songForm.addEventListener("submit", async (ev) => {
       "name": "Hammond Family Light Show",
       "description": "The Hammond Family Light Show in McAdenville, NC — 43,258 synchronized Christmas lights.",
       "thumbnailUrl": ["https://i.ytimg.com/vi/" + CONFIG.YOUTUBE_VIDEO_ID + "/maxresdefault.jpg"],
-      "uploadDate": new Date().toISOString(),
+      "uploadDate": CONFIG.YOUTUBE_UPLOAD_DATE,
       "contentUrl": "https://www.youtube.com/watch?v=" + CONFIG.YOUTUBE_VIDEO_ID,
       "embedUrl": "https://www.youtube.com/embed/" + CONFIG.YOUTUBE_VIDEO_ID
     });
