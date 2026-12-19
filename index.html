@@ -161,6 +161,7 @@
   .hours-table{width:100%; border-collapse:collapse; margin-top:10px;}
   .hours-table td{padding:8px 4px; border-bottom:1px solid #2a3a66; color:var(--muted);}
   .hours-table td:first-child{color:var(--text); font-weight:600;}
+  .map-embed{width:100%; height:220px; border:0; border-radius:10px; margin-top:12px;}
 
   details{background:var(--card); border:1px solid #2a3a66; border-radius:10px; padding:14px 18px; margin-bottom:10px;}
   summary{cursor:pointer; font-weight:600;}
@@ -287,6 +288,7 @@
           <h3>📍 Location</h3>
           <p>508 Chamberlain Ct<br>McAdenville, NC 28101<br>
           <a href="https://www.google.com/maps/search/?api=1&query=508+Chamberlain+Ct+McAdenville+NC+28101" rel="noopener">Open in Google Maps →</a></p>
+          <iframe class="map-embed" src="https://www.google.com/maps?q=508+Chamberlain+Ct,+McAdenville,+NC+28101&output=embed" loading="lazy" title="Map of 508 Chamberlain Ct, McAdenville, NC 28101" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
         <div class="card">
           <h3>🕔 Hours</h3>
@@ -453,8 +455,18 @@ const CONFIG = {
   API_BASE: "https://hammond-lights-api.hammond-lights.workers.dev",
   YOUTUBE_CHANNEL_URL: "",  // set to your YouTube channel URL to reveal the Subscribe button
   YOUTUBE_VIDEO_ID: "",     // set to a YouTube video ID to embed it + emit VideoObject JSON-LD
-  YOUTUBE_UPLOAD_DATE: "2026-12-18" // actual upload date of that video (YYYY-MM-DD)
+  YOUTUBE_UPLOAD_DATE: "2026-12-18", // actual upload date of that video (YYYY-MM-DD)
+  CF_ANALYTICS_TOKEN: ""     // Cloudflare Web Analytics token — set to enable visitor stats
 };
+
+/* ===== Cloudflare Web Analytics (privacy-friendly, no cookies) ===== */
+if (CONFIG.CF_ANALYTICS_TOKEN) {
+  const s = document.createElement("script");
+  s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  s.setAttribute("data-cf-beacon", JSON.stringify({ token: CONFIG.CF_ANALYTICS_TOKEN }));
+  document.head.appendChild(s);
+}
 
 /* ===== NOW PLAYING ===== */
 const npCard = document.getElementById("np-card");
