@@ -551,7 +551,7 @@ async function refreshNowPlaying() {
     } else {
       npCard.classList.remove("live");
       npLabel.textContent = "Light show";
-      npSong.innerHTML = '<span class="np-off">' + OFF_MSG + "</span>";
+      npSong.innerHTML = '<span class="np-off">' + offMessage() + "</span>";
       npNext.textContent = "";
     }
   } catch (e) { /* keep last state; don't flash errors */ }
