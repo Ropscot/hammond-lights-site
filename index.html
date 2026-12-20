@@ -175,6 +175,9 @@
   .photo-grid figure{background:var(--card); border:1px solid #2a3a66; border-radius:12px; overflow:hidden;}
   .photo-grid img{width:100%; height:200px; object-fit:cover; display:block;}
   .subhead{font-size:1.25rem; color:var(--text); margin:30px 0 14px;}
+  .site-logo{display:block; margin:18px auto 0; max-width:min(420px, 80%); height:auto;}
+  .signup-form input[type="file"]{padding:10px 12px; color:var(--muted);}
+  .signup-form input[type="file"]::file-selector-button{margin-right:12px; padding:8px 14px; border-radius:8px; border:1px solid #2a3a66; background:var(--card); color:var(--text); font-weight:600; cursor:pointer;}
   .video-grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
   .video-grid figure{background:var(--card); border:1px solid #2a3a66; border-radius:12px; overflow:hidden;}
   .video-grid video{width:100%; height:auto; display:block; background:#000;}
@@ -240,6 +243,7 @@
     <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
   <div class="wrap">
+    <img class="site-logo" src="logo.webp" alt="Hammond Family Lights" width="612" height="408">
     <h1>Hammond Family Light Show – Christmas Light Show in McAdenville, NC</h1>
     <p class="tagline">Free synchronized Christmas lights in Christmas Town USA — McAdenville, North Carolina</p>
     <div class="badges">
@@ -257,6 +261,7 @@
 <nav class="nav" aria-label="Page sections">
   <a href="#visit">Visit</a>
   <a href="#gallery">Gallery</a>
+  <a href="#share">Share Photos</a>
   <a href="#watch">Videos</a>
   <a href="#press">In the News</a>
   <a href="#song">Suggest a Song</a>
@@ -356,6 +361,10 @@
         <figure><img src="images/fb-08.jpg" alt="Hammond Family Light Show in McAdenville, Christmas Town USA" width="1536" height="2048" loading="lazy"></figure>
       </div>
 
+      <h3 class="subhead">📸 From Our Visitors</h3>
+      <div class="photo-grid" id="community-grid"></div>
+      <p class="photo-note" id="community-note">Be the first to share — snap a shot of the show and use the form below! 🎄</p>
+
       <h3 class="subhead">🎬 Video Highlights</h3>
       <div class="vid-grid">
         <div class="vid-card"><button class="vid-thumb" data-src="videos/reel-01.mp4" aria-label="Play Queen City News feature"><img src="images/poster-01.jpg" alt="Queen City News feature on the Hammond Family Light Show" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Queen City News feature 📺</div></div>
@@ -370,6 +379,25 @@
         <div class="vid-card"><button class="vid-thumb" data-src="videos/reel-10.mp4" aria-label="Play video highlight 10"><img src="images/poster-10.jpg" alt="Hammond Family Light Show video highlight 10" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Video Highlight 10</div></div>
       </div>
       <p class="photo-note">See more photos and videos on our <a href="https://www.facebook.com/Hammond-Family-Light-Show-108504520564940/" rel="noopener">Facebook page</a>.</p>
+    </div>
+  </section>
+
+  <section id="share">
+    <div class="wrap">
+      <h2>📤 Share Your Photo or Video</h2>
+      <p>Took a great shot of the show? Send it our way! Photos get a quick auto-check and appear in the gallery above. Videos land in our inbox and we'll feature the best ones.</p>
+      <div class="signup-card">
+        <form id="share-form" class="signup-form">
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm" required>
+          <input type="text" name="name" placeholder="Your name (optional)" autocomplete="name">
+          <input type="email" name="email" placeholder="Email (optional — in case we have questions)" autocomplete="email">
+          <textarea name="note" rows="2" placeholder="Add a note (optional)"></textarea>
+          <button type="submit" id="share-btn">Send it 🎄</button>
+          <p class="consent">Max 10 MB. Photos are auto-checked for family-friendly content; videos are reviewed by us.</p>
+          <p id="share-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -697,6 +725,64 @@ songForm.addEventListener("submit", async (ev) => {
     document.head.appendChild(ld);
   }
 })();
+
+/* ===== Community gallery (photos shared by visitors) ===== */
+async function loadCommunity() {
+  const grid = document.getElementById("community-grid");
+  const note = document.getElementById("community-note");
+  if (!grid) return;
+  try {
+    const res = await fetch(CONFIG.API_BASE + "/api/gallery");
+    const d = await res.json();
+    const items = (d && d.items) || [];
+    if (items.length) {
+      grid.innerHTML = items.map((it) =>
+        '<figure><img src="' + CONFIG.API_BASE + '/api/media/' + encodeURIComponent(it.id) +
+        '" alt="Visitor photo of the Hammond Family Light Show" loading="lazy"></figure>').join("");
+      if (note) note.style.display = "none";
+    } else if (note) {
+      note.style.display = "";
+    }
+  } catch (e) { /* leave grid empty */ }
+}
+loadCommunity();
+
+/* ===== Photo/video share form ===== */
+const shareForm = document.getElementById("share-form");
+const shareMsg = document.getElementById("share-msg");
+const shareBtn = document.getElementById("share-btn");
+if (shareForm) shareForm.addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  shareMsg.className = ""; shareMsg.textContent = "";
+  const f = shareForm.file;
+  if (!f.files || !f.files[0]) { shareMsg.className = "err"; shareMsg.textContent = "Please choose a photo or video first."; return; }
+  if (f.files[0].size > 10 * 1024 * 1024) { shareMsg.className = "err"; shareMsg.textContent = "That file is over 10 MB — please send a smaller one."; return; }
+  const fd = new FormData();
+  fd.append("website", shareForm.website.value);
+  fd.append("file", f.files[0]);
+  fd.append("name", shareForm.name.value.trim());
+  fd.append("email", shareForm.email.value.trim());
+  fd.append("note", shareForm.note.value.trim());
+  shareBtn.disabled = true; shareBtn.textContent = "Sending…";
+  try {
+    const res = await fetch(CONFIG.API_BASE + "/api/media-submit", { method: "POST", body: fd });
+    const d = await res.json();
+    if (d.ok) {
+      shareMsg.className = "ok";
+      shareMsg.textContent = d.message || "Thanks for sharing! 🎄";
+      shareForm.reset();
+      if (d.published) loadCommunity();
+    } else {
+      shareMsg.className = "err";
+      shareMsg.textContent = d.error || "Something went wrong. Please try again.";
+    }
+  } catch (e) {
+    shareMsg.className = "err";
+    shareMsg.textContent = "Could not reach the server. Please try again.";
+  } finally {
+    shareBtn.disabled = false; shareBtn.textContent = "Send it 🎄";
+  }
+});
 
 /* ===== Email sign-up ===== */
 const form = document.getElementById("signup-form");
