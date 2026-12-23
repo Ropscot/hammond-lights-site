@@ -270,6 +270,39 @@
       <span class="badge">🆓 Always free</span>
       <span class="badge">🕔 Nightly 5:30–10 PM</span>
     </div>
+<!-- SEASON-NOTE start: nights-left countdown, then thank-you banner. Changes by itself each year. -->
+<style>
+  #seasonNote{max-width:560px;margin:18px auto;padding:14px 18px;border:1px solid #ffd166;border-radius:14px;background:rgba(255,209,102,.1);color:#f4f6ff;text-align:center;line-height:1.45}
+  #seasonNote b{display:block;font-size:1.35rem;color:#ffd166}
+  #seasonNote a{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:8px;background:#ffd166;color:#10172e;font-weight:700;text-decoration:none}
+</style>
+<div id="seasonNote" role="status" hidden></div>
+<script>
+(function(){
+  var box=document.getElementById("seasonNote"), last="";
+  function opening(y){ var d=new Date(Date.UTC(y,10,1)); return Date.UTC(y,10,1+(11-d.getUTCDay())%7+21); }   // fourth Thursday of November
+  function draw(){
+    var p={}; new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value;});
+    var today=Date.UTC(p.year,p.month-1,p.day), end=Date.UTC(p.year,11,26), late=p.hour>=22, left=Math.round((end-today)/864e5), html="";
+    if(today>=opening(p.year)&&(today<end||(today===end&&!late))){
+      var n=left+" more night"+(left===1?"":"s");
+      if(left===0) html="<b>Tonight is the last night!</b>Come see us 5:30–10 PM.";
+      else if(late) html="<b>"+n+" to go</b>We're done for tonight. Back tomorrow, 5:30–10 PM.";
+      else html="<b>"+n+" after tonight</b>Open tonight 5:30–10 PM. Last night is December 26.";
+    } else {
+      var over=today>=end, season=over?p.year:p.year-1, next=season+1;
+      if(over||p.month===1){
+        var when=new Date(opening(next)).toLocaleDateString("en-US",{timeZone:"UTC",month:"long",day:"numeric",year:"numeric"});
+        html="<b>Thank you for a great "+season+" season! 🎄</b>See you Thanksgiving night, "+when+".<br><a href=\"#signup\">📬 Tell me when it opens</a>";
+      }
+    }
+    if(html!==last){ last=html; box.innerHTML=html; box.hidden=!html; }
+  }
+  draw(); setInterval(draw,60000);
+})();
+</script>
+<!-- SEASON-NOTE end -->
+
     <a class="cta" href="#visit">Plan Your Visit</a>
     <a class="cta" href="https://hammondfamilylightshow.remotefalcon.com" rel="noopener">🎵 Vote on a Song</a>
     <a class="cta ghost" href="https://www.facebook.com/Hammond-Family-Light-Show-108504520564940/" rel="noopener">Follow on Facebook</a>
@@ -362,7 +395,6 @@
           <p>Hear the show's music on your phone — <a href="https://player.pulsemesh.io" target="_blank" rel="noopener">open the player →</a></p>
         </div>
       </div>
-      <p class="photo-note">Support <a href="https://www.lkwchildrenscharity.org/donate/" target="_blank" rel="noopener">Lake Wylie Children's Charity</a> →</p>
     </div>
   </section>
 
