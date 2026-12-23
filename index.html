@@ -110,10 +110,6 @@
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "VideoObject", "name": "Hammond Family Light Show — Queen City News feature", "description": "Queen City News visits the Hammond Family Light Show: 43,258 synchronized Christmas lights in McAdenville, NC.", "thumbnailUrl": "https://lights.hammondlights.com/images/poster-01.jpg", "uploadDate": "2026-12-18", "contentUrl": "https://lights.hammondlights.com/videos/reel-01.mp4" },
-    { "@type": "VideoObject", "name": "Hammond Family Light Show — Video Highlight 2", "description": "A short clip from the Hammond Family Light Show: 43,258 synchronized Christmas lights in McAdenville, NC.", "thumbnailUrl": "https://lights.hammondlights.com/images/poster-02.jpg", "uploadDate": "2026-12-18", "contentUrl": "https://lights.hammondlights.com/videos/reel-02.mp4" },
-    { "@type": "VideoObject", "name": "Hammond Family Light Show — Video Highlight 3", "description": "A short clip from the Hammond Family Light Show: 43,258 synchronized Christmas lights in McAdenville, NC.", "thumbnailUrl": "https://lights.hammondlights.com/images/poster-03.jpg", "uploadDate": "2026-12-18", "contentUrl": "https://lights.hammondlights.com/videos/reel-03.mp4" },
-    { "@type": "VideoObject", "name": "Hammond Family Light Show — Video Highlight 4", "description": "A short clip from the Hammond Family Light Show: 43,258 synchronized Christmas lights in McAdenville, NC.", "thumbnailUrl": "https://lights.hammondlights.com/images/poster-04.jpg", "uploadDate": "2026-12-18", "contentUrl": "https://lights.hammondlights.com/videos/reel-04.mp4" },
-    { "@type": "VideoObject", "name": "Hammond Family Light Show — Video Highlight 5", "description": "A short clip from the Hammond Family Light Show: 43,258 synchronized Christmas lights in McAdenville, NC.", "thumbnailUrl": "https://lights.hammondlights.com/images/poster-05.jpg", "uploadDate": "2026-12-18", "contentUrl": "https://lights.hammondlights.com/videos/reel-05.mp4" },
     { "@type": "VideoObject", "name": "Hammond Family Light Show — Video Highlight 6", "description": "A short clip from the Hammond Family Light Show: 43,258 synchronized Christmas lights in McAdenville, NC.", "thumbnailUrl": "https://lights.hammondlights.com/images/poster-07.jpg", "uploadDate": "2026-12-18", "contentUrl": "https://lights.hammondlights.com/videos/reel-07.mp4" },
     { "@type": "VideoObject", "name": "Hammond Family Light Show — Video Highlight 7", "description": "A short clip from the Hammond Family Light Show: 43,258 synchronized Christmas lights in McAdenville, NC.", "thumbnailUrl": "https://lights.hammondlights.com/images/poster-08.jpg", "uploadDate": "2026-12-18", "contentUrl": "https://lights.hammondlights.com/videos/reel-08.mp4" },
     { "@type": "VideoObject", "name": "Hammond Family Light Show — Video Highlight 8", "description": "A short clip from the Hammond Family Light Show: 43,258 synchronized Christmas lights in McAdenville, NC.", "thumbnailUrl": "https://lights.hammondlights.com/images/poster-09.jpg", "uploadDate": "2026-12-18", "contentUrl": "https://lights.hammondlights.com/videos/reel-09.mp4" },
@@ -229,7 +225,7 @@
   .nav a:hover{background:#1c2540; color:#fff;}
 
   /* Video grid */
-  .vid-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-top:18px;}
+  .vid-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-top:18px; align-items:start;}
   .vid-card{background:#141b31; border:1px solid #2a3a66; border-radius:12px; overflow:hidden;}
   .vid-thumb{position:relative; display:block; width:100%; padding:0; border:0; background:#000; cursor:pointer; aspect-ratio:16/9;}
   .vid-thumb img{width:100%; height:100%; object-fit:cover; display:block; opacity:.9;}
@@ -237,6 +233,14 @@
   .vid-thumb:hover .play{background:rgba(0,0,0,.45);}
   .vid-card video{width:100%; aspect-ratio:16/9; display:block; background:#000;}
   .vid-title{padding:10px 12px; font-size:.92rem; font-weight:600; color:#e8ecf7;}
+  .vid-thumb.portrait{aspect-ratio:9/16;}
+  .vid-lightbox{position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.92); display:flex; align-items:center; justify-content:center; padding:16px;}
+  .vid-lightbox-frame{position:relative; width:100%;}
+  .vid-lightbox-frame.portrait{max-width:46vh; aspect-ratio:9/16;}
+  .vid-lightbox-frame.landscape{max-width:min(900px,150vh); aspect-ratio:16/9;}
+  .vid-lightbox-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:12px; background:#000;}
+  .vid-lightbox-close{position:absolute; top:10px; right:10px; z-index:2; width:42px; height:42px; border-radius:50%; border:0; background:rgba(255,255,255,.92); color:#111; font-size:20px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.5);}
+  .vid-lightbox-close:hover{background:#fff;}
 </style>
 </head>
 <body>
@@ -379,10 +383,13 @@
       <h3 class="subhead">🎬 Video Highlights</h3>
       <div class="vid-grid">
         <div class="vid-card"><button class="vid-thumb" data-src="videos/reel-01.mp4" aria-label="Play Queen City News feature"><img src="images/poster-01.jpg" alt="Queen City News feature on the Hammond Family Light Show" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Queen City News feature 📺</div></div>
-        <div class="vid-card"><button class="vid-thumb" data-src="videos/reel-02.mp4" aria-label="Play video highlight 2"><img src="images/poster-02.jpg" alt="Hammond Family Light Show video highlight 2" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Video Highlight 2</div></div>
-        <div class="vid-card"><button class="vid-thumb" data-src="videos/reel-03.mp4" aria-label="Play video highlight 3"><img src="images/poster-03.jpg" alt="Hammond Family Light Show video highlight 3" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Video Highlight 3</div></div>
-        <div class="vid-card"><button class="vid-thumb" data-src="videos/reel-04.mp4" aria-label="Play video highlight 4"><img src="images/poster-04.jpg" alt="Hammond Family Light Show video highlight 4" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Video Highlight 4</div></div>
-        <div class="vid-card"><button class="vid-thumb" data-src="videos/reel-05.mp4" aria-label="Play video highlight 5"><img src="images/poster-05.jpg" alt="Hammond Family Light Show video highlight 5" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Video Highlight 5</div></div>
+        <div class="vid-card"><button class="vid-thumb portrait" data-embed="facebook" data-vid="2577324842790581" data-shape="portrait" aria-label="Play 2026 Light Show clip 1"><img src="images/poster-11.jpg" alt="2026 Light Show clip 1" width="526" height="935" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">2026 Light Show - Clip 1</div></div>
+        <div class="vid-card"><button class="vid-thumb portrait" data-embed="facebook" data-vid="1627507769144288" data-shape="portrait" aria-label="Play 2026 Light Show clip 2"><img src="images/poster-12.jpg" alt="2026 Light Show clip 2" width="526" height="935" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">2026 Light Show - Clip 2</div></div>
+        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1205279545506699" data-shape="landscape" aria-label="Play 2026 Light Show clip 3"><img src="images/poster-02.jpg" alt="2026 Light Show clip 3" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">2026 Light Show - Clip 3</div></div>
+        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="4545816869013464" data-shape="landscape" aria-label="Play 2026 Light Show clip 4"><img src="images/poster-03.jpg" alt="2026 Light Show clip 4" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">2026 Light Show - Clip 4</div></div>
+        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1792231998523229" data-shape="landscape" aria-label="Play 2026 Light Show clip 5"><img src="images/poster-04.jpg" alt="2026 Light Show clip 5" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">2026 Light Show - Clip 5</div></div>
+        <div class="vid-card"><button class="vid-thumb portrait" data-embed="facebook" data-vid="1892281538788573" data-shape="portrait" aria-label="Play 2026 Light Show clip 6"><img src="images/poster-05.jpg" alt="2026 Light Show clip 6" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">2026 Light Show - Clip 6</div></div>
+        <div class="vid-card"><button class="vid-thumb" data-embed="youtube" data-vid="nR071isSlYE" data-shape="landscape" aria-label="Play Taylor Swift Mashup (2023)"><img src="images/poster-13.jpg" alt="Taylor Swift Mashup (2023)" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Taylor Swift Mashup (2023)</div></div>
         <div class="vid-card"><button class="vid-thumb" data-src="videos/reel-07.mp4" aria-label="Play video highlight 6"><img src="images/poster-07.jpg" alt="Hammond Family Light Show video highlight 6" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Video Highlight 6</div></div>
         <div class="vid-card"><button class="vid-thumb" data-src="videos/reel-08.mp4" aria-label="Play video highlight 7"><img src="images/poster-08.jpg" alt="Hammond Family Light Show video highlight 7" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Video Highlight 7</div></div>
         <div class="vid-card"><button class="vid-thumb" data-src="videos/reel-09.mp4" aria-label="Play video highlight 8"><img src="images/poster-09.jpg" alt="Hammond Family Light Show video highlight 8" width="1200" height="675" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Video Highlight 8</div></div>
@@ -664,13 +671,64 @@ const FACTS = [
   });
 })();
 
-/* ===== Video highlights: click-to-play ===== */
-document.querySelectorAll(".vid-thumb").forEach((btn) => {
+/* ===== Video highlights: click-to-play (self-hosted mp4) ===== */
+document.querySelectorAll(".vid-thumb[data-src]").forEach((btn) => {
   btn.addEventListener("click", () => {
     const v = document.createElement("video");
     v.controls = true; v.autoplay = true; v.playsInline = true;
     v.src = btn.getAttribute("data-src");
     btn.replaceWith(v);
+  });
+});
+
+/* ===== Embedded video lightbox (Facebook / YouTube) ===== */
+function closeVideoLightbox() {
+  const lb = document.querySelector(".vid-lightbox");
+  if (lb) lb.remove();
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeVideoLightbox(); });
+document.querySelectorAll(".vid-thumb[data-embed]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    closeVideoLightbox();
+    const embed = btn.getAttribute("data-embed");
+    const id = btn.getAttribute("data-vid");
+    const shape = btn.getAttribute("data-shape") || "landscape";
+    const title = btn.getAttribute("aria-label") || "Video";
+    let src;
+    if (embed === "facebook") {
+      src = "https://www.facebook.com/plugins/video.php?href=" +
+        encodeURIComponent("https://www.facebook.com/reel/" + id) +
+        "&show_text=false&autoplay=false";
+    } else {
+      src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    }
+    const lb = document.createElement("div");
+    lb.className = "vid-lightbox";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", title);
+    const frame = document.createElement("div");
+    frame.className = "vid-lightbox-frame " + shape;
+    const iframe = document.createElement("iframe");
+    iframe.src = src;
+    iframe.title = title;
+    iframe.allow = "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    const close = document.createElement("button");
+    close.className = "vid-lightbox-close";
+    close.type = "button";
+    close.setAttribute("aria-label", "Close video");
+    close.textContent = "✕";
+    close.addEventListener("click", closeVideoLightbox);
+    frame.appendChild(iframe);
+    frame.appendChild(close);
+    lb.appendChild(frame);
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeVideoLightbox(); });
+    document.body.appendChild(lb);
+    document.body.style.overflow = "hidden";
+    close.focus();
   });
 });
 
