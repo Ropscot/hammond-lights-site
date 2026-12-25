@@ -53,7 +53,7 @@
       "postalCode": "28101",
       "addressCountry": "US"
     },
-    "geo": { "@type": "GeoCoordinates", "latitude": 35.1965, "longitude": -81.6932 }
+    "geo": { "@type": "GeoCoordinates", "latitude": 35.25406, "longitude": -81.07292 }
   },
   "organizer": {
     "@type": "Organization",
@@ -405,11 +405,11 @@
       <div class="signup-card">
         <form id="song-form" class="signup-form">
           <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="text" name="title" placeholder="Song title *" required maxlength="120">
-          <input type="text" name="artist" placeholder="Artist *" required maxlength="120">
-          <input type="text" name="name" placeholder="Your name (optional)" autocomplete="name">
-          <input type="email" name="email" placeholder="Your email (optional — only if you'd like a reply)" autocomplete="email">
-          <textarea name="note" placeholder="Anything else? (optional)" rows="3" maxlength="1000"></textarea>
+          <input type="text" name="title" aria-label="Song title" placeholder="Song title *" required maxlength="120">
+          <input type="text" name="artist" aria-label="Artist" placeholder="Artist *" required maxlength="120">
+          <input type="text" name="name" aria-label="Your name, optional" placeholder="Your name (optional)" autocomplete="name">
+          <input type="email" name="email" aria-label="Your email, optional" placeholder="Your email (optional — only if you'd like a reply)" autocomplete="email">
+          <textarea name="note" aria-label="Anything else, optional" placeholder="Anything else? (optional)" rows="3" maxlength="1000"></textarea>
           <button type="submit" id="song-btn">Send Suggestion</button>
           <p id="song-msg" role="status" aria-live="polite"></p>
         </form>
@@ -460,10 +460,10 @@
       <div class="signup-card">
         <form id="share-form" class="signup-form">
           <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm" required>
-          <input type="text" name="name" placeholder="Your name (optional)" autocomplete="name">
-          <input type="email" name="email" placeholder="Email (optional — in case we have questions)" autocomplete="email">
-          <textarea name="note" rows="2" placeholder="Add a note (optional)"></textarea>
+          <input type="file" name="file" aria-label="Photo or video to share" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm" required>
+          <input type="text" name="name" aria-label="Your name, optional" placeholder="Your name (optional)" autocomplete="name">
+          <input type="email" name="email" aria-label="Email, optional" placeholder="Email (optional — in case we have questions)" autocomplete="email">
+          <textarea name="note" aria-label="Note, optional" rows="2" placeholder="Add a note (optional)"></textarea>
           <button type="submit" id="share-btn">Send it 🎄</button>
           <p class="consent">Max 10 MB. Photos are auto-checked for family-friendly content; videos are reviewed by us.</p>
           <p id="share-msg" role="status" aria-live="polite"></p>
@@ -576,8 +576,8 @@
       <div class="signup-card">
         <form id="signup-form" class="signup-form">
           <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="text" name="firstName" placeholder="First name (optional)" autocomplete="given-name">
-          <input type="email" name="email" placeholder="Email address" autocomplete="email" required>
+          <input type="text" name="firstName" aria-label="First name, optional" placeholder="First name (optional)" autocomplete="given-name">
+          <input type="email" name="email" aria-label="Email address" placeholder="Email address" autocomplete="email" required>
           <button type="submit" id="signup-btn">Notify Me</button>
           <p class="consent">We'll only email you about the light show. Unsubscribe anytime.</p>
           <p id="signup-msg" role="status" aria-live="polite"></p>
@@ -642,8 +642,13 @@ const npLabel = document.getElementById("np-label");
 const npSong = document.getElementById("np-song");
 const npNext = document.getElementById("np-next");
 function offMessage() {
-  const h = parseInt(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hour12: false }).format(new Date()), 10);
-  return "Show is off right now — back " + (h >= 22 ? "tomorrow" : "tonight") + " at 5:30 PM";
+  const p = {};
+  new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", hourCycle: "h23" }).formatToParts(new Date()).forEach((x) => { p[x.type] = +x.value; });
+  const opening = (y) => Date.UTC(y, 10, 1 + (11 - new Date(Date.UTC(y, 10, 1)).getUTCDay()) % 7 + 21);   // Thanksgiving
+  const today = Date.UTC(p.year, p.month - 1, p.day), end = Date.UTC(p.year, 11, 26), late = p.hour >= 22;
+  if (today >= opening(p.year) && (today < end || (today === end && !late))) return "Show is off right now — back " + (late ? "tomorrow" : "tonight") + " at 5:30 PM";
+  const next = opening(today >= end ? p.year + 1 : p.year);
+  return "Off for the season — back Thanksgiving night, " + new Date(next).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" });
 }
 
 async function refreshNowPlaying() {
@@ -685,7 +690,7 @@ const FACTS = [
   "Christmas Town USA runs December 1–26, with lights glowing nightly from 5:30 PM to 10:00 PM.",
   "The tradition is said to have started in 1954 when one resident hung Christmas lights and neighbors quickly caught the bug.",
   "The Hammond Family Light Show is a free walk-up stop inside Christmas Town USA — cars aren't allowed on our street, so park in town and walk over.",
-  "McAdenville sits in Gaston County, North Carolina, about 20 miles northeast of Charlotte.",
+  "McAdenville sits in Gaston County, North Carolina, about 15 miles west of Charlotte.",
   "The town's historic mill-village homes line the same streets as the Christmas lights — the lights and the history came together here.",
   /* General Christmas */
   "The first Christmas card was created in London in 1843 by Henry Cole.",
@@ -693,7 +698,7 @@ const FACTS = [
   "\"Jingle Bells\" was originally written for Thanksgiving — it was first called \"The One-Horse Open Sleigh.\"",
   "\"White Christmas\" is the best-selling physical single of all time, with over 50 million copies sold since 1942.",
   "The name \"Santa Claus\" comes from St. Nicholas, a 3rd-century bishop from Myra, in modern-day Turkey.",
-  "The first Christmas tree lights were hand-wired candles — 80 of them, wired by Edward Johnson, an associate of Thomas Edison, in 1882.",
+  "The first electric Christmas tree lights were 80 red, white and blue bulbs, hand-wired in 1882 by Edward Johnson, an associate of Thomas Edison.",
   "The Christmas tree was popularized in America when Prince Albert featured one in an 1848 illustration.",
   "In the German-American pickle tradition, the first person to find the hidden pickle on the tree gets good luck.",
   "\"A Charlie Brown Christmas\" first aired in 1965 and still airs every holiday season.",
