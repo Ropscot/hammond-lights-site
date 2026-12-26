@@ -114,18 +114,7 @@
 }
 </script>
 
-<!-- Structured data: self-hosted video highlights -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "VideoObject", "name": "Hammond Family Light Show — Queen City News feature", "description": "Queen City News visits the Hammond Family Light Show: 43,258 synchronized Christmas lights in McAdenville, NC.", "thumbnailUrl": "https://lights.hammondlights.com/images/cover-news.jpg", "uploadDate": "2026-12-18", "contentUrl": "https://lights.hammondlights.com/videos/reel-01.mp4" },
-    { "@type": "VideoObject", "name": "Hammond Family Light Show — Video Highlight 6", "description": "A short clip from the Hammond Family Light Show: 43,258 synchronized Christmas lights in McAdenville, NC.", "thumbnailUrl": "https://lights.hammondlights.com/images/cover-h6.jpg", "uploadDate": "2026-12-18", "contentUrl": "https://lights.hammondlights.com/videos/reel-07.mp4" },
-    { "@type": "VideoObject", "name": "Hammond Family Light Show — Video Highlight 7", "description": "A short clip from the Hammond Family Light Show: 43,258 synchronized Christmas lights in McAdenville, NC.", "thumbnailUrl": "https://lights.hammondlights.com/images/cover-h7.jpg", "uploadDate": "2026-12-18", "contentUrl": "https://lights.hammondlights.com/videos/reel-08.mp4" },
-    { "@type": "VideoObject", "name": "Hammond Family Light Show — Video Highlight 8", "description": "A short clip from the Hammond Family Light Show: 43,258 synchronized Christmas lights in McAdenville, NC.", "thumbnailUrl": "https://lights.hammondlights.com/images/cover-h8.jpg", "uploadDate": "2026-12-18", "contentUrl": "https://lights.hammondlights.com/videos/reel-10.mp4" }
-  ]
-}
-</script>
+
 
 <style>
   :root{
@@ -719,8 +708,11 @@ const FACTS = [
   const btn = document.getElementById("fact-share");
   if (!el || !btn) return;
   const now = new Date();
-  const startOfYear = new Date(now.getFullYear(), 0, 0);
-  const dayOfYear = Math.floor((now - startOfYear) / 86400000);
+  // Date-only UTC math so DST transitions can't shift the day by one
+  const dayOfYear = Math.floor(
+    (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) -
+     Date.UTC(now.getFullYear(), 0, 1)) / 86400000
+  ) + 1;
   const fact = FACTS[dayOfYear % FACTS.length];
   el.textContent = fact;
   btn.addEventListener("click", async () => {
@@ -737,16 +729,6 @@ const FACTS = [
     }
   });
 })();
-
-/* ===== Video highlights: click-to-play (self-hosted mp4) ===== */
-document.querySelectorAll(".vid-thumb[data-src]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const v = document.createElement("video");
-    v.controls = true; v.autoplay = true; v.playsInline = true;
-    v.src = btn.getAttribute("data-src");
-    btn.replaceWith(v);
-  });
-});
 
 /* ===== Embedded video lightbox (Facebook / YouTube) ===== */
 function closeVideoLightbox() {
