@@ -849,7 +849,7 @@ songForm.addEventListener("submit", async (ev) => {
 })();
 
 /* ===== Community gallery (photos shared by visitors) ===== */
-async function loadCommunity() {
+async function loadCommunity(newId) {
   const grid = document.getElementById("community-grid");
   const note = document.getElementById("community-note");
   if (!grid) return;
@@ -857,6 +857,8 @@ async function loadCommunity() {
     const res = await fetch(CONFIG.API_BASE + "/api/gallery");
     const d = await res.json();
     const items = (d && d.items) || [];
+    // The shared list can lag a minute behind, so show a photo this visitor just sent right away.
+    if (newId && !items.some((it) => it.id === newId)) items.unshift({ id: newId });
     if (items.length) {
       grid.innerHTML = items.map((it) =>
         '<figure><img src="' + CONFIG.API_BASE + '/api/media/' + encodeURIComponent(it.id) +
@@ -893,7 +895,7 @@ if (shareForm) shareForm.addEventListener("submit", async (ev) => {
       shareMsg.className = "ok";
       shareMsg.textContent = d.message || "Thanks for sharing! 🎄";
       shareForm.reset();
-      if (d.published) loadCommunity();
+      if (d.published) loadCommunity(d.id);
     } else {
       shareMsg.className = "err";
       shareMsg.textContent = d.error || "Something went wrong. Please try again.";
