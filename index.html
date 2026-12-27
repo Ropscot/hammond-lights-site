@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hammond Family Light Show | Christmas Light Show in McAdenville, NC</title>
-<meta name="description" content="Free walk-up Christmas light show synced to music in McAdenville, Christmas Town USA. Nightly 5:30–10 PM at 508 Chamberlain Ct — you vote on the songs!">
+<meta name="description" content="Free walk-up Christmas light show synced to music in McAdenville, NC. Back for Halloween 2027, then Christmas from Thanksgiving night. You pick the songs!">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta name="keywords" content="Hammond Family Light Show, McAdenville Christmas lights, Christmas Town USA, synchronized Christmas lights North Carolina, free Christmas light show Charlotte NC, holiday lights McAdenville">
@@ -14,7 +14,7 @@
 <!-- Open Graph (Facebook / social sharing) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hammond Family Light Show — McAdenville, NC">
-<meta property="og:description" content="43,258 synchronized Christmas lights, free nightly 5:30–10 PM at 508 Chamberlain Ct, McAdenville, NC. Scan a QR code to pick the next song!">
+<meta property="og:description" content="43,258 synchronized Christmas lights at 508 Chamberlain Ct, McAdenville, NC. Free, and you pick the songs. Back for Halloween 2027!">
 <meta property="og:url" content="https://hammondlights.com/">
 <meta property="og:image" content="https://hammondlights.com/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <!-- Twitter card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hammond Family Light Show — McAdenville, NC">
-<meta name="twitter:description" content="Free synchronized Christmas light show with 43,258 lights. Nightly 5:30–10 PM in Christmas Town USA.">
+<meta name="twitter:description" content="Free synchronized Christmas light show with 43,258 lights in Christmas Town USA. Back for Halloween 2027, then Christmas from Thanksgiving night.">
 <meta name="twitter:image" content="https://hammondlights.com/images/og-image.jpg">
 
 <!-- Structured data: Event -->
@@ -37,8 +37,8 @@
   "image": "https://hammondlights.com/images/og-image.jpg",
   "url": "https://hammondlights.com/",
   "sameAs": "https://www.facebook.com/Hammond-Family-Light-Show-108504520564940/",
-  "startDate": "2026-11-26T17:30-05:00",
-  "endDate": "2026-12-26T22:00-05:00",
+  "startDate": "2027-11-25T17:30-05:00",
+  "endDate": "2027-12-26T22:00-05:00",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "isAccessibleForFree": true,
@@ -78,7 +78,7 @@
     {
       "@type": "Question",
       "name": "What are the hours of the Hammond Family Light Show?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The lights run nightly from 5:30 PM to 10:00 PM, starting on Thanksgiving night." }
+      "acceptedAnswer": { "@type": "Answer", "text": "The lights run nightly from 5:30 PM to 10:00 PM, from Thanksgiving night through December 26." }
     },
     {
       "@type": "Question",
@@ -119,7 +119,7 @@
 <style>
   :root{
     --bg:#0b1020; --bg2:#101a33; --card:#141f3d; --text:#eef2ff; --muted:#a8b3d1;
-    --red:#e5484d; --green:#3dd68c; --gold:#ffd166; --blue:#6ea8fe;
+    --red:#e5484d; --red-btn:#c9343a; --green:#3dd68c; --gold:#ffd166; --blue:#6ea8fe;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
@@ -152,7 +152,7 @@
   .vendor-logo-wrap{background:#fff; border-radius:10px; padding:10px 14px; margin-bottom:12px; display:flex; align-items:center; justify-content:center; min-height:64px;}
   .vendor-logo{max-height:44px; max-width:100%; width:auto; height:auto; object-fit:contain; display:block;}
 
-  .cta{display:inline-block; background:var(--red); color:#fff; text-decoration:none; padding:12px 26px; border-radius:10px; font-weight:600; margin-top:14px;}
+  .cta{display:inline-block; background:var(--red-btn); color:#fff; text-decoration:none; padding:12px 26px; border-radius:10px; font-weight:600; margin-top:14px;}
   .cta:hover{filter:brightness(1.1);}
   .cta.ghost{background:transparent; border:2px solid var(--gold); color:var(--gold);}
 
@@ -205,7 +205,7 @@
   .signup-form{display:flex; flex-direction:column; gap:10px; margin-top:14px;}
   .signup-form input,.signup-form textarea{padding:12px 14px; border-radius:10px; border:1px solid #2a3a66; background:var(--bg); color:var(--text); font-size:1rem; font-family:inherit;}
   .signup-form input:focus,.signup-form textarea:focus{outline:2px solid var(--blue); border-color:var(--blue);}
-  .signup-form button{padding:12px 20px; border-radius:10px; border:none; background:var(--red); color:#fff; font-weight:600; font-size:1rem; cursor:pointer;}
+  .signup-form button{padding:12px 20px; border-radius:10px; border:none; background:var(--red-btn); color:#fff; font-weight:600; font-size:1rem; cursor:pointer;}
   .signup-form button:hover{filter:brightness(1.1);}
   .signup-form button:disabled{opacity:.6; cursor:default;}
   .consent{color:var(--muted); font-size:.85rem; margin-top:4px;}
@@ -250,20 +250,21 @@
     <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
   <div class="wrap">
-    <img class="site-logo" src="logo.webp" alt="Hammond Family Lights" width="612" height="408">
+    <img class="site-logo" src="logo.webp" alt="Hammond Family Lights" width="612" height="408" fetchpriority="high">
     <h1>Christmas Light Show in McAdenville, NC</h1>
     <p class="tagline">Free synchronized Christmas lights in Christmas Town USA — McAdenville, North Carolina</p>
     <div class="badges">
       <span class="badge">🎄 43,258 lights</span>
       <span class="badge">🎵 ~49 songs — you vote</span>
       <span class="badge">🆓 Always free</span>
-      <span class="badge">🕔 Nightly 5:30–10 PM</span>
+      <span class="badge">🕔 Thanksgiving–Dec 26, 5:30–10 PM</span>
     </div>
 <!-- SEASON-NOTE start: nights-left countdown, then thank-you banner. Changes by itself each year. -->
 <style>
   #seasonNote{max-width:560px;margin:18px auto;padding:14px 18px;border:1px solid #ffd166;border-radius:14px;background:rgba(255,209,102,.1);color:#f4f6ff;text-align:center;line-height:1.45}
   #seasonNote b{display:block;font-size:1.35rem;color:#ffd166}
-  #seasonNote a{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:8px;background:#ffd166;color:#10172e;font-weight:700;text-decoration:none}
+  #seasonNote a.txt{color:#ffd166}
+  #seasonNote a:not(.txt){display:inline-block;margin-top:10px;padding:10px 18px;border-radius:8px;background:#ffd166;color:#10172e;font-weight:700;text-decoration:none}
 </style>
 <div id="seasonNote" role="status" hidden></div>
 <script>
@@ -282,7 +283,7 @@
       var over=today>=end, season=over?p.year:p.year-1, next=season+1;
       if(over||p.month===1){
         var when=new Date(opening(next)).toLocaleDateString("en-US",{timeZone:"UTC",month:"long",day:"numeric",year:"numeric"});
-        html="<b>Thank you for a great "+season+" season! 🎄</b>See you Thanksgiving night, "+when+".<br><a href=\"#signup\">📬 Tell me when it opens</a>";
+        html="<b>Thank you for a great "+season+" season! 🎄</b>See you "+(next===2027&&today<Date.UTC(2027,10,1)?"for <a class=\"txt\" href=\"/halloween/\">Halloween 2027</a>, then Christmas from ":"")+"Thanksgiving night, "+when+".<br><a href=\"#signup\">📬 Tell me when it opens</a>";
       }
     }
     if(html!==last){ last=html; box.innerHTML=html; box.hidden=!html; }
@@ -428,15 +429,15 @@
       <h3 class="subhead">🎬 Video Highlights</h3>
       <div class="vid-grid">
         <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1604755071512450" data-shape="landscape" aria-label="Play Queen City News feature"><img src="images/cover-news.jpg" alt="Queen City News feature on the Hammond Family Light Show" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Queen City News feature 📺</div></div>
-        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="2577324842790581" data-shape="portrait" aria-label="Play 2026 Light Show clip 1"><img src="images/cover-clip-1.jpg" alt="2026 Light Show clip 1" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">2026 Light Show - Clip 1</div></div>
-        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1627507769144288" data-shape="portrait" aria-label="Play 2026 Light Show clip 2"><img src="images/cover-clip-2.jpg" alt="2026 Light Show clip 2" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">2026 Light Show - Clip 2</div></div>
-        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1205279545506699" data-shape="landscape" aria-label="Play 2026 Light Show clip 3"><img src="images/cover-clip-3.jpg" alt="2026 Light Show clip 3" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">2026 Light Show - Clip 3</div></div>
-        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="4545816869013464" data-shape="landscape" aria-label="Play 2026 Light Show clip 4"><img src="images/cover-clip-4.jpg" alt="2026 Light Show clip 4" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">2026 Light Show - Clip 4</div></div>
-        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1792231998523229" data-shape="landscape" aria-label="Play 2026 Light Show clip 5"><img src="images/cover-clip-5.jpg" alt="2026 Light Show clip 5" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">2026 Light Show - Clip 5</div></div>
+        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="2577324842790581" data-shape="portrait" aria-label="Play Red, White and Blue Lights with the Crowd (2026)"><img src="images/cover-clip-1.jpg" alt="Red, White and Blue Lights with the Crowd (2026) at the Hammond Family Light Show in McAdenville" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Red, White and Blue Lights with the Crowd (2026)</div></div>
+        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1627507769144288" data-shape="portrait" aria-label="Play Gold Mega Trees (2026)"><img src="images/cover-clip-2.jpg" alt="Gold Mega Trees (2026) at the Hammond Family Light Show in McAdenville" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Gold Mega Trees (2026)</div></div>
+        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1205279545506699" data-shape="landscape" aria-label="Play Gingerbread House in Red and Green (2026)"><img src="images/cover-clip-3.jpg" alt="Gingerbread House in Red and Green (2026) at the Hammond Family Light Show in McAdenville" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Gingerbread House in Red and Green (2026)</div></div>
+        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="4545816869013464" data-shape="landscape" aria-label="Play White Mega Trees and Arches (2026)"><img src="images/cover-clip-4.jpg" alt="White Mega Trees and Arches (2026) at the Hammond Family Light Show in McAdenville" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">White Mega Trees and Arches (2026)</div></div>
+        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1792231998523229" data-shape="landscape" aria-label="Play Purple Lights and Garage Projection (2026)"><img src="images/cover-clip-5.jpg" alt="Purple Lights and Garage Projection (2026) at the Hammond Family Light Show in McAdenville" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Purple Lights and Garage Projection (2026)</div></div>
         <div class="vid-card"><button class="vid-thumb" data-embed="youtube" data-vid="nR071isSlYE" data-shape="landscape" aria-label="Play Taylor Swift Mashup (2023)"><img src="images/cover-taylor.jpg" alt="Taylor Swift Mashup (2023)" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Taylor Swift Mashup (2023)</div></div>
-        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1181943461438988" data-shape="portrait" aria-label="Play video highlight 6"><img src="images/cover-h6.jpg" alt="Hammond Family Light Show video highlight 6" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Video Highlight 6</div></div>
-        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1460341382720998" data-shape="landscape" aria-label="Play video highlight 7"><img src="images/cover-h7.jpg" alt="Hammond Family Light Show video highlight 7" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Video Highlight 7</div></div>
-        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1448877100667362" data-shape="landscape" aria-label="Play video highlight 8"><img src="images/cover-h8.jpg" alt="Hammond Family Light Show video highlight 8" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Video Highlight 8</div></div>
+        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1181943461438988" data-shape="portrait" aria-label="Play Blue Mega Tree Close-Up"><img src="images/cover-h6.jpg" alt="Blue Mega Tree Close-Up at the Hammond Family Light Show in McAdenville" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Blue Mega Tree Close-Up</div></div>
+        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1460341382720998" data-shape="landscape" aria-label="Play Red Lights, Fog and Giant Spider Web"><img src="images/cover-h7.jpg" alt="Red Lights, Fog and Giant Spider Web at the Hammond Family Light Show in McAdenville" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Red Lights, Fog and Giant Spider Web</div></div>
+        <div class="vid-card"><button class="vid-thumb" data-embed="facebook" data-vid="1448877100667362" data-shape="landscape" aria-label="Play Red Lights and Giant Spider Web"><img src="images/cover-h8.jpg" alt="Red Lights and Giant Spider Web at the Hammond Family Light Show in McAdenville" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span></button><div class="vid-title">Red Lights and Giant Spider Web</div></div>
       </div>
       <p class="photo-note">See more photos and videos on our <a href="https://www.facebook.com/Hammond-Family-Light-Show-108504520564940/" rel="noopener">Facebook page</a>.</p>
     </div>
@@ -602,6 +603,7 @@
     <p><strong>Hammond Family Light Show</strong> · 508 Chamberlain Ct, McAdenville, NC 28101</p>
     <p><a href="https://www.facebook.com/Hammond-Family-Light-Show-108504520564940/" rel="noopener">Facebook</a> ·
     <a href="https://townofmcadenville.org/visitors/christmas-town-usa/" rel="noopener">Christmas Town USA</a></p>
+    <p><a href="/halloween/">Halloween light show</a></p>
     <p>Free show · © 2026 Hammond Family</p>
   </div>
 </footer>
@@ -637,7 +639,8 @@ function offMessage() {
   const today = Date.UTC(p.year, p.month - 1, p.day), end = Date.UTC(p.year, 11, 26), late = p.hour >= 22;
   if (today >= opening(p.year) && (today < end || (today === end && !late))) return "Show is off right now — back " + (late ? "tomorrow" : "tonight") + " at 5:30 PM";
   const next = opening(today >= end ? p.year + 1 : p.year);
-  return "Off for the season — back Thanksgiving night, " + new Date(next).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" });
+  const halloween = new Date(next).getUTCFullYear() === 2027 && today < Date.UTC(2027, 10, 1);   // Halloween show returns in 2027
+  return "Off for the season — back " + (halloween ? "for Halloween 2027, then Christmas from " : "") + "Thanksgiving night, " + new Date(next).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" });
 }
 
 async function refreshNowPlaying() {
