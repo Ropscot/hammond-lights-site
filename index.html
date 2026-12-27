@@ -122,7 +122,9 @@
     --red:#e5484d; --red-btn:#c9343a; --green:#3dd68c; --gold:#ffd166; --blue:#6ea8fe;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; scroll-padding-top:16px;}
+  @media (max-width:700px){html{scroll-padding-top:62px;}}   /* keeps headings clear of the menu when it wraps */
+  @media (max-width:350px){html{scroll-padding-top:100px;}}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6;}
   a{color:var(--gold);}
   .wrap{max-width:960px; margin:0 auto; padding:0 20px;}
@@ -632,14 +634,21 @@ const npCard = document.getElementById("np-card");
 const npLabel = document.getElementById("np-label");
 const npSong = document.getElementById("np-song");
 const npNext = document.getElementById("np-next");
-function offMessage() {
+function offMessage(h) {
   const p = {};
-  new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", hourCycle: "h23" }).formatToParts(new Date()).forEach((x) => { p[x.type] = +x.value; });
+  new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).forEach((x) => { p[x.type] = +x.value; });
   const opening = (y) => Date.UTC(y, 10, 1 + (11 - new Date(Date.UTC(y, 10, 1)).getUTCDay()) % 7 + 21);   // Thanksgiving
   const today = Date.UTC(p.year, p.month - 1, p.day), end = Date.UTC(p.year, 11, 26), late = p.hour >= 22;
   if (today >= opening(p.year) && (today < end || (today === end && !late))) return "Show is off right now — back " + (late ? "tomorrow" : "tonight") + " at 5:30 PM";
+  if (h) {   // Halloween dates, sent by the API once they are set
+    const day = [p.year, String(p.month).padStart(2, "0"), String(p.day).padStart(2, "0")].join("-");
+    const clock = (t) => { const [hh, mm] = t.split(":").map(Number); return (hh % 12 || 12) + ":" + String(mm).padStart(2, "0") + (hh < 12 ? " AM" : " PM"); };
+    const past = p.hour * 60 + p.minute >= +h.close.slice(0, 2) * 60 + +h.close.slice(3);
+    if (day >= h.start && (day < h.end || (day === h.end && !past))) return "Show is off right now — back " + (past ? "tomorrow" : "tonight") + " at " + clock(h.open);
+    if (day < h.start && h.start.slice(0, 4) === String(p.year)) return "Off for the season — back for Halloween, " + new Date(h.start + "T00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" });
+  }
   const next = opening(today >= end ? p.year + 1 : p.year);
-  const halloween = new Date(next).getUTCFullYear() === 2027 && today < Date.UTC(2027, 10, 1);   // Halloween show returns in 2027
+  const halloween = new Date(next).getUTCFullYear() === 2027 && today < Date.UTC(2027, 10, 1) && !(h && [p.year, String(p.month).padStart(2, "0"), String(p.day).padStart(2, "0")].join("-") >= h.end);   // Halloween show returns in 2027
   return "Off for the season — back " + (halloween ? "for Halloween 2027, then Christmas from " : "") + "Thanksgiving night, " + new Date(next).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" });
 }
 
@@ -660,7 +669,7 @@ async function refreshNowPlaying() {
     } else {
       npCard.classList.remove("live");
       npLabel.textContent = "Light show";
-      npSong.innerHTML = '<span class="np-off">' + offMessage() + "</span>";
+      npSong.innerHTML = '<span class="np-off">' + offMessage(d.halloween) + "</span>";
       npNext.textContent = "";
     }
   } catch (e) { /* keep last state; don't flash errors */ }
