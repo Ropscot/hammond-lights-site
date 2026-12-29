@@ -212,9 +212,9 @@
   .signup-form button:hover{filter:brightness(1.1);}
   .signup-form button:disabled{opacity:.6; cursor:default;}
   .consent{color:var(--muted); font-size:.85rem; margin-top:4px;}
-  #signup-msg{font-size:.95rem; margin-top:6px; min-height:1.2em;}
-  #signup-msg.ok{color:var(--green);}
-  #signup-msg.err{color:var(--red);}
+  #signup-msg,#song-msg,#share-msg{font-size:.95rem; margin-top:6px; min-height:1.2em;}
+  #signup-msg.ok,#song-msg.ok,#share-msg.ok{color:var(--green);}
+  #signup-msg.err,#song-msg.err,#share-msg.err{color:var(--red);}
   .hp{position:absolute !important; left:-9999px !important; width:1px; height:1px; opacity:0;}
 
   /* YouTube section */
@@ -653,29 +653,41 @@ function offMessage(h) {
   return "Off for the season — back " + (halloween ? "for Halloween 2027, then Christmas from " : "") + "Thanksgiving night, " + new Date(next).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" });
 }
 
+// Only touch the page when something changed, so screen readers don't repeat it every 10 seconds
+function showNow(live, label, song, next, off) {
+  const key = JSON.stringify([live, label, song, next, off]);
+  if (npCard.dataset.shown === key) return;
+  npCard.dataset.shown = key;
+  npCard.classList.toggle("live", live);
+  npLabel.textContent = label;
+  npSong.textContent = "";
+  if (off) {
+    const s = document.createElement("span");
+    s.className = "np-off";
+    s.textContent = song;
+    npSong.appendChild(s);
+  } else npSong.textContent = song;
+  npNext.textContent = next;
+}
 async function refreshNowPlaying() {
+  if (document.hidden) return;
   try {
     const res = await fetch(CONFIG.API_BASE + "/api/now-playing", { cache: "no-store" });
     const d = await res.json();
-    if (d.live && d.now) {
-      npCard.classList.add("live");
-      npLabel.textContent = "Now playing";
-      npSong.textContent = "🎵 " + d.now;
-      npNext.textContent = d.next ? "Up next: " + d.next : "";
-    } else if (d.withinHours) {
-      npCard.classList.remove("live");
-      npLabel.textContent = "The show is on";
-      npSong.textContent = "🎄 Come vote on a song!";
-      npNext.textContent = "";
-    } else {
-      npCard.classList.remove("live");
-      npLabel.textContent = "Light show";
-      npSong.innerHTML = '<span class="np-off">' + offMessage(d.halloween) + "</span>";
-      npNext.textContent = "";
+    if (typeof d.withinHours !== "boolean") throw new Error("no answer");   // an error is not "the show is off"
+    if (d.live && d.now) showNow(true, "Now playing", "🎵 " + d.now, d.next ? "Up next: " + d.next : "");
+    else if (d.withinHours) showNow(false, "The show is on", "🎄 Come vote on a song!", "");
+    else showNow(false, "Light show", offMessage(d.halloween), "", true);
+  } catch (e) {
+    // keep what is showing; only a page that has nothing yet needs a message
+    if (!npCard.dataset.shown) {
+      showNow(false, "Light show", "We can't check the show right now. This will update by itself.", "", true);
+      delete npCard.dataset.shown;
     }
-  } catch (e) { /* keep last state; don't flash errors */ }
+  }
 }
 refreshNowPlaying();
+document.addEventListener("visibilitychange", refreshNowPlaying);
 setInterval(refreshNowPlaying, 10000);
 
 /* ===== Christmas Fact of the Day ===== */
@@ -744,10 +756,15 @@ const FACTS = [
 })();
 
 /* ===== Embedded video lightbox (Facebook / YouTube) ===== */
+let lightboxOpener = null;
 function closeVideoLightbox() {
   const lb = document.querySelector(".vid-lightbox");
-  if (lb) lb.remove();
+  if (!lb) return;
+  lb.remove();
+  document.querySelectorAll("[data-behind]").forEach((el) => { el.inert = false; el.removeAttribute("data-behind"); });
   document.body.style.overflow = "";
+  if (lightboxOpener) lightboxOpener.focus();
+  lightboxOpener = null;
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeVideoLightbox(); });
 document.querySelectorAll(".vid-thumb[data-embed]").forEach((btn) => {
@@ -788,6 +805,9 @@ document.querySelectorAll(".vid-thumb[data-embed]").forEach((btn) => {
     frame.appendChild(close);
     lb.appendChild(frame);
     lb.addEventListener("click", (e) => { if (e.target === lb) closeVideoLightbox(); });
+    // Tab must not reach the page behind the video
+    [...document.body.children].forEach((el) => { if (!el.inert) { el.inert = true; el.setAttribute("data-behind", ""); } });
+    lightboxOpener = btn;
     document.body.appendChild(lb);
     document.body.style.overflow = "hidden";
     close.focus();
@@ -885,6 +905,23 @@ async function loadCommunity(newId) {
 loadCommunity();
 
 /* ===== Photo/video share form ===== */
+// iPhone photos (HEIC) can't be shown on the gallery. Safari can open them, so save a JPEG copy
+// before sending. Other browsers can't, and then the original goes to us by email as before.
+async function asJpeg(file) {
+  if (!/^image\/hei[cf]/i.test(file.type) && !/\.hei[cf]$/i.test(file.name)) return file;
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const k = Math.min(1, 3000 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.88));
+    return blob && blob.type === "image/jpeg" ? new File([blob], file.name.replace(/\.[^.]*$/, "") + ".jpg", { type: "image/jpeg" }) : file;
+  } catch (e) { return file; } finally { URL.revokeObjectURL(url); }
+}
 const shareForm = document.getElementById("share-form");
 const shareMsg = document.getElementById("share-msg");
 const shareBtn = document.getElementById("share-btn");
@@ -893,14 +930,19 @@ if (shareForm) shareForm.addEventListener("submit", async (ev) => {
   shareMsg.className = ""; shareMsg.textContent = "";
   const f = shareForm.file;
   if (!f.files || !f.files[0]) { shareMsg.className = "err"; shareMsg.textContent = "Please choose a photo or video first."; return; }
-  if (f.files[0].size > 10 * 1024 * 1024) { shareMsg.className = "err"; shareMsg.textContent = "That file is over 10 MB — please send a smaller one."; return; }
+  shareBtn.disabled = true; shareBtn.textContent = "Sending…";
+  const photo = await asJpeg(f.files[0]);
+  if (photo.size > 10 * 1024 * 1024) {
+    shareMsg.className = "err"; shareMsg.textContent = "That file is over 10 MB — please send a smaller one.";
+    shareBtn.disabled = false; shareBtn.textContent = "Send it 🎄";
+    return;
+  }
   const fd = new FormData();
   fd.append("website", shareForm.website.value);
-  fd.append("file", f.files[0]);
+  fd.append("file", photo);
   fd.append("name", shareForm.name.value.trim());
   fd.append("email", shareForm.email.value.trim());
   fd.append("note", shareForm.note.value.trim());
-  shareBtn.disabled = true; shareBtn.textContent = "Sending…";
   try {
     const res = await fetch(CONFIG.API_BASE + "/api/media-submit", { method: "POST", body: fd });
     const d = await res.json();
